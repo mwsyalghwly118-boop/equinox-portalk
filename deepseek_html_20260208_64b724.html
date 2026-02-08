@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإبلاغ عن المحتويات المخالفة - إنستجرام</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-flag"></i>
+                <span>نظام الإبلاغ</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#report">تقديم بلاغ</a>
+                <a href="#track">تتبع بلاغ</a>
+                <a href="#about">عن النظام</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <main id="home">
+        <section class="hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-shield-alt"></i> معاً نحو إنترنت آمن</h1>
+                <p>نظام الإبلاغ عن المحتويات المخالفة على منصة إنستجرام</p>
+                <a href="#report" class="btn-report">قدم بلاغ الآن <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="hero-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="إنستجرام" class="insta-icon">
+            </div>
+        </section>
+
+        <!-- نموذج الإبلاغ -->
+        <section id="report" class="report-section">
+            <div class="container">
+                <h2><i class="fas fa-edit"></i> نموذج الإبلاغ</h2>
+                <p class="section-subtitle">الرجاء تعبئة النموذج التالي بدقة</p>
+                
+                <form id="reportForm" class="report-form">
+                    <div class="form-group">
+                        <label for="postUrl"><i class="fas fa-link"></i> رابط المنشور على إنستجرام *</label>
+                        <input type="url" id="postUrl" required placeholder="https://www.instagram.com/p/..." dir="ltr">
+                        <small>انسخ رابط المنشور المخالف ولصقه هنا</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-exclamation-triangle"></i> نوع المخالفة *</label>
+                        <div class="violation-types">
+                            <label class="violation-option">
+                                <input type="radio" name="violation" value="harassment" required>
+                                <span>تحرش أو تنمر</span>
+                            </label>
+                            <label class="violation-option">
+                                <input type="radio" name="violation" value="fake_news">
+                                <span>أخبار كاذبة</span>
+                            </label>
+                            <label class="violation-option">
+                                <input type="radio" name="violation" value="hate_speech">
+                                <span>خطاب كراهية</span>
+                            </label>
+                            <label class="violation-option">
+                                <input type="radio" name="violation" value="privacy">
+                                <span>انتهاك خصوصية</span>
+                            </label>
+                            <label class="violation-option">
+                                <input type="radio" name="violation" value="other">
+                                <span>مخالفة أخرى</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-comment-alt"></i> وصف المخالفة *</label>
+                        <textarea id="description" rows="4" required placeholder="صف المخالفة بتفصيل مختصر..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="screenshot"><i class="fas fa-camera"></i> لقطة الشاشة (اختياري)</label>
+                        <input type="file" id="screenshot" accept="image/*">
+                        <small>يمكنك رفع صورة للمنشور المخالف</small>
+                    </div>
+
+                    <!-- معلومات المبلغ -->
+                    <div class="reporter-info">
+                        <h3><i class="fas fa-user"></i> معلومات المبلغ (اختياري)</h3>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="name">الاسم</label>
+                                <input type="text" id="name" placeholder="الاسم الكامل">
+                            </div>
+                            <div class="form-group half">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" placeholder="example@email.com" dir="ltr">
+                            </div>
+                        </div>
+                        <div class="privacy-note">
+                            <i class="fas fa-lock"></i> نضمن سرية معلوماتك ولن يتم مشاركتها مع أي طرف ثالث
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> إرسال البلاغ
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            <i class="fas fa-redo"></i> مسح النموذج
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- تتبع البلاغ -->
+        <section id="track" class="track-section">
+            <div class="container">
+                <h2><i class="fas fa-search"></i> تتبع حالة البلاغ</h2>
+                <div class="track-form">
+                    <input type="text" id="trackNumber" placeholder="أدخل رقم البلاغ" dir="ltr">
+                    <button onclick="trackReport()" class="btn-track">
+                        <i class="fas fa-search"></i> تتبع
+                    </button>
+                </div>
+                <div id="trackResult" class="track-result">
+                    <!-- سيتم عرض نتيجة التتبع هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- الإحصائيات -->
+        <section class="stats-section">
+            <div class="container">
+                <h2><i class="fas fa-chart-bar"></i> إحصائيات النظام</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-flag"></i>
+                        <h3 id="totalReports">0</h3>
+                        <p>إجمالي البلاغات</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="pendingReports">0</h3>
+                        <p>بلاغات قيد المراجعة</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="resolvedReports">0</h3>
+                        <p>بلاغات تمت معالجتها</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="activeUsers">1,234</h3>
+                        <p>مستخدم نشط</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>نظام الإبلاغ</h3>
+                    <p>نحو إنترنت أكثر أماناً للجميع</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <a href="#report">تقديم بلاغ</a>
+                    <a href="#track">تتبع بلاغ</a>
+                    <a href="#privacy">سياسة الخصوصية</a>
+                    <a href="#terms">شروط الاستخدام</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-envelope"></i> info@report-system.com</p>
+                    <p><i class="fas fa-phone"></i> +966 123 456 789</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 نظام الإبلاغ عن المحتويات المخالفة. جميع الحقوق محفوظة.</p>
+                <p class="disclaimer">هذا نظام تجريبي - للإبلاغ الرسمي يرجى استخدام القنوات الرسمية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة التأكيد -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> تم استلام بلاغك</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>رقم البلاغ:</strong> <span id="reportNumber">REP-2024-00123</span></p>
+                <p>تم استلام بلاغك بنجاح وسيتم مراجعته من قبل فريقنا المختص.</p>
+                <p>يمكنك استخدام رقم البلاغ أعلاه لمتابعة حالة بلاغك.</p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="btn-ok">موافق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
